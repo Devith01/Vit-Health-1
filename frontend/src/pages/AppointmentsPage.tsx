@@ -45,7 +45,12 @@ export const AppointmentsPage: React.FC = () => {
   const [notes, setNotes] = useState<string>('');
 
   // VTOP Timetable View State
-  const studentTimetable: StudentVtopTimetable = getStudentTimetable(user?.id);
+  const studentTimetable: StudentVtopTimetable = getStudentTimetable(user?.id, {
+    fullName: user?.fullName,
+    name: user?.name,
+    registrationNo: user?.studentProfile?.registrationNo || user?.facultyProfile?.employeeId || user?.doctorProfile?.licenseNumber,
+    department: user?.studentProfile?.department || user?.facultyProfile?.department,
+  });
   const [selectedDay, setSelectedDay] = useState<'MON' | 'TUE' | 'WED' | 'THU' | 'FRI' | 'SAT'>('MON');
   const [aiRecommendation, setAiRecommendation] = useState<{ recommendedSlot: string; timeRange: string; reason: string } | null>(null);
 

@@ -111,7 +111,7 @@ export const StudentDashboard: React.FC = () => {
           className="p-6 rounded-[20px] bg-[#ffffff] border border-[#000000] hover:bg-[#55db9c]/20 transition-all cursor-pointer space-y-4 relative group"
         >
           <span className="absolute top-4 right-4 px-2.5 py-0.5 rounded-[1600px] bg-[#55db9c] text-[#000000] border border-[#000000] text-[10px] font-bold">
-            MIMIC-IV AI
+            XGBoost AI
           </span>
           <div className="h-12 w-12 rounded-[16px] bg-[#4da2ff] text-white border border-[#000000] flex items-center justify-center transform group-hover:scale-105 transition-transform">
             <Stethoscope className="h-6 w-6 stroke-[2.5]" />

@@ -576,7 +576,7 @@ export const SymptomCheckerPage: React.FC = () => {
 
             <Sparkles className="h-3.5 w-3.5 text-[#5c4ade]" />
 
-            XGBoost & MIMIC-IV Engine
+            XGBoost Engine
 
           </span>
 

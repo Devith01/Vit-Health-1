@@ -1,200 +1,431 @@
-# VIT-Health (V-Health)
+# 🏥 VIT-Health | V-Health
 
-**AI-Powered Smart Campus Healthcare, Disease Surveillance & Emergency Response System**
+### AI-Powered Smart Campus Healthcare, Disease Surveillance & Emergency Response
 
-> **Academic Project Disclaimer:**  
-> This project is developed as an academic prototype for a Project Exhibition at **Vellore Institute of Technology (VIT), Bhopal Campus**.  
-> It is **proposed for VTOP integration** and is **not** an official VTOP or VIT system.
+<p align="center">
+
+**One Campus. One Connected Healthcare Ecosystem.**
+
+An intelligent healthcare platform designed to connect students, faculty, doctors, emergency responders, and campus administrators through AI-driven healthcare and real-time coordination.
+
+</p>
+
+<p align="center">
+
+![React](https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
+![XGBoost](https://img.shields.io/badge/XGBoost-Machine_Learning-EC6B23?style=for-the-badge)
+
+</p>
 
 ---
 
-## Overview
-
-VIT-Health connects students, faculty, campus doctors, security officers, ambulance drivers, hostel floor representatives, pharmacy staff, and medical administrators in one unified platform. It combines:
-
-- **AI Symptom Checker & Clinical Triage:** NLP symptom extraction, neural-network condition prediction, XGBoost acuity/severity scoring with critical-symptom safety overrides, and explainable contributing factors.
-- **13- & 16-Feature Smart Triage:** Basic and detailed triage models returning Emergency Severity Index (ESI) levels and confidence scores.
-- **Hostel-Level Disease Surveillance & Outbreak Forecasting:** Tracks suspected and confirmed cases across `Hostel → Block → Floor → Room`, evaluates configurable disease thresholds, and forecasts next-day case counts.
-- **Emergency Dispatch & Live Ambulance Tracking:** Real-time emergency reporting, Socket.IO updates, Leaflet map tracking, and SMS/FCM notification logging.
-- **Student Mental Health Screening:** 15-feature XGBoost screening model classifying concern levels (`LOW_CONCERN`, `MODERATE_CONCERN`, `HIGH_CONCERN`).
-- **Campus Pharmacy & Clinical Workflow:** Priority-scored appointments, doctor consultations with AI feedback loops, medication inventory, and OTP-verified medicine orders.
+> **Academic Project | VIT Bhopal University**
+>
+> Developed as an academic prototype for a Project Exhibition at Vellore Institute of Technology (VIT), Bhopal Campus.
+>
+> This platform is proposed for VTOP integration. It is not an official VTOP or VIT system.
 
 ---
 
-## Architecture
+## 📌 Table of Contents
+
+- [Overview](#-overview)
+- [Key Features](#-key-features)
+- [System Architecture](#-system-architecture)
+- [Technology Stack](#-technology-stack)
+- [User Roles](#-user-roles--dashboards)
+- [AI and Machine Learning](#-ai--machine-learning)
+- [API Overview](#-api-overview)
+- [Project Structure](#-project-structure)
+- [Getting Started](#-getting-started)
+- [Running the Application](#-running-the-application)
+- [Documentation](#-documentation)
+- [Project Disclaimer](#-project-disclaimer)
+
+---
+
+## 🌐 Overview
+
+**VIT-Health (V-Health)** is an integrated smart campus healthcare platform that aims to make campus healthcare more accessible, coordinated, and intelligent.
+
+Traditional campus healthcare systems often operate through disconnected processes. V-Health addresses this by bringing healthcare services, AI-assisted clinical assessment, emergency response, disease surveillance, and pharmacy workflows into a unified digital ecosystem.
+
+The platform connects:
+
+- Students and Faculty
+- Campus Doctors
+- Medical Administrators
+- Security Officers
+- Ambulance Officers
+- Hostel Floor Representatives
+- Pharmacy Staff
+
+From identifying potential health risks to coordinating emergency responses, V-Health aims to provide a connected healthcare experience across the campus.
+
+## 🚀 Key Features
+
+### 🧠 1. AI-Powered Symptom Assessment
+
+- NLP-based symptom extraction from user input.
+- Neural-network-based condition prediction.
+- XGBoost-based severity classification.
+- Critical-symptom safety overrides.
+- Explainable AI contributing factors.
+- AI-assisted clinical insights for doctors.
+
+### 🏥 2. Smart Clinical Triage
+
+Two machine-learning triage models:
+
+| Model | Features |
+|---|---:|
+| Basic Triage | 13 |
+| Detailed Triage | 16 |
+
+Both models provide predicted outcomes, Emergency Severity Index (ESI) levels, and confidence scores.
+
+### 🦠 3. Hostel-Level Disease Surveillance
+
+Monitors suspected and confirmed disease cases across the campus hierarchy:
+
+`Hostel → Block → Floor → Room`
+
+Features include:
+
+- Disease case monitoring.
+- Configurable outbreak thresholds.
+- Campus disease cluster identification.
+- Hostel-level surveillance.
+- Next-day case forecasting.
+
+### 🚑 4. Emergency Response & Live Ambulance Tracking
+
+- Emergency SOS reporting.
+- Real-time emergency updates using Socket.IO.
+- Live ambulance location tracking.
+- Interactive maps using Leaflet.
+- Ambulance availability management.
+- SMS and FCM notification logging.
+- Emergency coordination between security and ambulance teams.
+
+### 💚 5. Student Mental Health Screening
+
+An XGBoost-based screening model using 15 student wellbeing features.
+
+Classifies screening outcomes into:
+
+- `LOW_CONCERN`
+- `MODERATE_CONCERN`
+- `HIGH_CONCERN`
+
+### 💊 6. Campus Pharmacy Management
+
+- Medicine inventory management.
+- Prescription-based medicine orders.
+- OTP-verified medicine orders.
+- Pharmacy order tracking.
+- Doctor consultation workflows.
+
+### 📅 7. Smart Appointment Management
+
+- Doctor availability.
+- Appointment booking and cancellation.
+- Priority-scored patient queues.
+- Doctor consultation management.
+- AI-assisted clinical feedback.
+
+### 🔐 8. Role-Based Access Control
+
+Dedicated dashboards and access permissions for different campus stakeholders.
+
+---
+
+## 🏗️ System Architecture
+
+V-Health follows a modular architecture consisting of three primary application layers supported by a centralized database.
 
 ```text
-┌─────────────────────────┐      HTTP / REST + Socket.IO      ┌───────────────────────────┐
-│   Frontend (Port 5173)  │ ◄───────────────────────────────► │   Backend (Port 5000)     │
-│ React + Vite + Tailwind │                                   │ Express + TS + Prisma     │
-└─────────────────────────┘                                   └─────────────┬─────────────┘
-                                                                            │
-                                              ┌─────────────────────────────┴─────────────────────────────┐
-                                              │                                                           │
-                                              ▼                                                           ▼
-                                ┌──────────────────────────┐                                ┌──────────────────────────┐
-                                │  PostgreSQL 16 (5432)    │                                │   AI Service (Port 8000) │
-                                │  Prisma Schema & Models  │                                │ FastAPI + XGBoost + MLP  │
-                                └──────────────────────────┘                                └──────────────────────────┘
+                  ┌───────────────────────────┐
+                  │       FRONTEND            │
+                  │ React + TypeScript + Vite │
+                  │       Port 5173           │
+                  └─────────────┬─────────────┘
+                                │
+                         HTTP / REST
+                         Socket.IO
+                                │
+                  ┌─────────────▼─────────────┐
+                  │         BACKEND           │
+                  │  Node.js + Express + TS   │
+                  │        Port 5000          │
+                  └─────────────┬─────────────┘
+                                │
+                 ┌──────────────┴──────────────┐
+                 │                             │
+       ┌─────────▼──────────┐       ┌──────────▼─────────┐
+       │    PostgreSQL      │       │     AI SERVICE     │
+       │    Database        │       │ Python + FastAPI   │
+       │    Port 5432       │       │    Port 8000       │
+       └────────────────────┘       └────────────────────┘
 ```
 
-See [docs/architecture.md](docs/architecture.md) and [docs/database.md](docs/database.md) for concise system and schema summaries.
+**Architecture highlights:**
+
+- React frontend communicates with the Express backend.
+- Express handles authentication, business logic, and API requests.
+- Prisma ORM manages database interactions.
+- FastAPI provides AI and machine-learning services.
+- Socket.IO enables real-time communication and emergency updates.
 
 ---
 
-## Repository Structure
-
-```text
-PE-1/
-├── frontend/                   # React 18, TypeScript, Vite, Tailwind CSS, Leaflet, Recharts
-│   └── src/
-│       ├── api/                # Axios API clients per domain module
-│       ├── components/         # LiveAmbulanceMap, HostelOnboardingModal, ProtectedRoute, etc.
-│       ├── config/             # Role-based navigation (roleConfig.ts) & timetables
-│       ├── context/            # AuthContext
-│       ├── layouts/            # DashboardLayout
-│       ├── pages/              # 8 role dashboards + shared clinical/emergency/surveillance pages
-│       └── services/           # Frontend routing helpers
-├── backend/                    # Node.js, Express, TypeScript, Prisma Client, Socket.IO
-│   └── src/
-│       ├── config/             # Environment config (reads backend/.env)
-│       ├── controllers/        # Route handlers for 11 API modules
-│       ├── middleware/         # JWT auth, role authorization, global error handler
-│       ├── routes/             # Express routers under /api/v1/*
-│       ├── services/           # Business logic, AI bridge, Twilio SMS / FCM notifications
-│       ├── utils/              # JWT helpers & mock fallback dataset
-│       └── validators/         # Zod request schemas
-├── ai-service/                 # Python FastAPI AI Health Intelligence Engine
-│   ├── app/
-│   │   ├── data/               # Training/reference CSV datasets & dataset generator
-│   │   ├── models/             # Pre-trained .pkl / .joblib / .json models
-│   │   ├── routers/            # /health, /ai/assess, /ai/triage, /ai/mental-health/assess, /ai/predict-outbreak
-│   │   ├── schemas/            # Pydantic request/response models
-│   │   ├── services/           # NLP extractor, disease predictor, severity classifier, forecaster, triage
-│   │   └── training/           # MIMIC-IV model training script
-│   ├── Dockerfile
-│   └── requirements.txt
-├── database/
-│   └── prisma/
-│       ├── schema.prisma       # PostgreSQL data model
-│       ├── migrations/         # Prisma SQL migrations
-│       └── seed.ts             # Campus hierarchy, demo users, symptoms, meds, ambulances
-├── smart triage-ml/            # Standalone ML experiments & training scripts for smart triage models
-├── mental- health-ml/          # Standalone ML training scripts & dataset for student mental health
-├── docs/                       # Architecture & database documentation
-├── docker-compose.yml          # Multi-service Docker Compose setup (postgres, ai-service, backend, frontend)
-├── .env.example                # Environment configuration template
-└── package.json                # Monorepo npm workspace scripts
-```
-
----
-
-## Tech Stack
+## 💻 Technology Stack
 
 | Layer | Technologies |
-| :--- | :--- |
-| **Frontend** | React 18, TypeScript, Vite 5, Tailwind CSS, TanStack Query, React Router v6, Axios, Socket.IO Client, Leaflet / React-Leaflet, Recharts, Chart.js, Zod, React Hook Form |
-| **Backend** | Node.js, Express, TypeScript (`tsx`), Prisma ORM, Socket.IO, JWT (`jsonwebtoken`), `bcryptjs`, Zod |
-| **AI / ML Service** | Python 3.11+, FastAPI, Uvicorn, Pydantic v2, Scikit-learn, XGBoost, Pandas, NumPy, Joblib |
-| **Database** | PostgreSQL 16 |
-| **DevOps** | Docker, Docker Compose |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS |
+| UI & Visualization | Recharts, Chart.js |
+| Routing & State | React Router, TanStack Query |
+| Maps | Leaflet, React-Leaflet |
+| Backend | Node.js, Express, TypeScript |
+| Real-time Communication | Socket.IO |
+| Authentication | JWT, bcryptjs |
+| Database | PostgreSQL 16 |
+| ORM | Prisma |
+| AI Framework | FastAPI, Uvicorn |
+| Machine Learning | XGBoost, Scikit-learn, MLP |
+| Data Processing | Pandas, NumPy, Joblib |
+| DevOps | Docker, Docker Compose |
 
 ---
 
-## System Roles & Dashboards
+## 👥 User Roles & Dashboards
 
-Role-based access control is defined in `database/prisma/schema.prisma` (`UserRole`) and mapped in `frontend/src/App.tsx` and `frontend/src/config/roleConfig.ts`:
+V-Health provides dedicated dashboards based on user roles.
 
-| Role | Primary Route | Capabilities |
-| :--- | :--- | :--- |
-| `STUDENT` | `/student/dashboard` | AI symptom checker, appointments, health records, emergency SOS, mental health screening |
-| `FACULTY` | `/faculty/dashboard` | Symptom checker, appointments, health records, emergency SOS, mental health screening |
-| `DOCTOR` | `/doctor/dashboard` | Patient queue, AI clinical insights & accuracy feedback, consultations, prescriptions, medical leave, surveillance |
-| `ADMIN` | `/admin/dashboard` | Campus disease heatmap, outbreak alerts, emergency & ambulance operations, user/role overview, analytics, AI performance |
-| `SECURITY_OFFICER` | `/security/dashboard` | Active emergencies, live location, ambulance coordination, incident reports |
-| `AMBULANCE_OFFICER` | `/ambulance/dashboard` | Active assignment, live navigation map, ambulance availability status, emergency history |
-| `FLOOR_REPRESENTATIVE` | `/floor-representative/dashboard` | Floor health alerts, trends, emergency alerts, environmental issue reporting |
-| `PHARMACY_DESK` | `/pharmacy/dashboard` | Medicine orders, prescription queue, inventory management, delivery tracking |
-
----
-
-## API Overview
-
-### Backend REST API (`http://localhost:5000/api/v1`)
-
-| Prefix | Endpoints |
-| :--- | :--- |
-| `/health` | `GET /` |
-| `/auth` | `POST /login`, `POST /register`, `GET /me`, `POST /logout` |
-| `/users` | `GET /profile`, `GET /dashboard-stats`, `PATCH /location` |
-| `/appointments` | `GET /doctors`, `POST /book`, `GET /my-appointments`, `PATCH /:id/cancel` |
-| `/symptoms` | `GET /questions`, `POST /reports`, `GET /reports/:id` |
-| `/doctor` | `POST /diagnosis`, `GET /ai-accuracy` |
-| `/surveillance` | `GET /summary`, `GET /clusters`, `GET /thresholds`, `GET /forecasting` |
-| `/emergency` | `POST /report`, `GET /active`, `PATCH /ambulances/:id/location`, `GET /notification-logs`, `POST /notification-logs/:id/retry`, `POST /test-notification` |
-| `/pharmacy` | `GET /medications`, `POST /orders`, `GET /my-orders` |
-| `/mental-health` | `POST /screen` |
-| `/health-records` | `GET /` |
-
-### AI Service API (`http://localhost:8000`)
-
-Interactive Swagger documentation is available at `http://localhost:8000/docs`.
-
-| Method & Path | Description |
-| :--- | :--- |
-| `GET /health` | Service status check |
-| `POST /ai/assess` | Extracts symptoms via NLP, predicts top conditions (`mimic_mlp_disease_model.joblib`), classifies severity (`mimic_xgboost.joblib` + critical safety override), and returns explainable factors |
-| `POST /ai/triage` | Runs basic (13-feature) or detailed (16-feature) website triage XGBoost models to predict outcome and ESI level |
-| `POST /ai/mental-health/assess` | Evaluates 15 student wellbeing features using `mental_health_student_xgb.pkl` |
-| `POST /ai/predict-outbreak` | Forecasts next-day case counts and outbreak risk from historical daily cases |
+| User Role | Main Capabilities |
+|---|---|
+| 🎓 Student | Symptom checker, appointments, health records, emergency SOS, mental health screening |
+| 👨‍🏫 Faculty | Healthcare services, appointments, health records, emergency SOS |
+| 🩺 Doctor | Patient queue, consultations, AI insights, prescriptions, surveillance |
+| 🛡️ Admin | Disease heatmaps, outbreak alerts, emergency operations, analytics |
+| 🚨 Security Officer | Emergency monitoring, location tracking, ambulance coordination |
+| 🚑 Ambulance Officer | Emergency assignments, navigation, ambulance availability |
+| 🏢 Floor Representative | Hostel health alerts, trends, emergency notifications |
+| 💊 Pharmacy Staff | Medicine orders, inventory, prescriptions, delivery tracking |
 
 ---
 
-## Getting Started
+## 🤖 AI & Machine Learning
+
+The AI Service acts as the health intelligence engine of V-Health.
+
+### Models and Applications
+
+| AI Component | Technology | Purpose |
+|---|---|---|
+| Disease Prediction | MLP Neural Network | Predicts possible conditions |
+| Severity Classification | XGBoost | Estimates patient acuity |
+| Smart Triage | XGBoost | Predicts triage outcomes and ESI levels |
+| Mental Health Screening | XGBoost | Classifies student wellbeing concerns |
+| Outbreak Forecasting | Time-Series Forecasting | Predicts next-day case counts |
+| Symptom Extraction | NLP | Extracts symptoms from user input |
+
+### AI Service Capabilities
+
+- Multiple trained machine-learning models.
+- Feature-based clinical assessment.
+- Explainable contributing factors.
+- Critical-symptom safety overrides.
+- Structured API responses.
+- Independent model training scripts.
+
+**Note:** AI predictions are intended as decision-support features in an academic prototype and should not replace professional medical assessment.
+
+---
+
+## 🔌 API Overview
+
+### Backend REST API
+
+Base URL: `http://localhost:5000/api/v1`
+
+| Module | Main Operations |
+|---|---|
+| `/health` | Service health check |
+| `/auth` | Login, registration, logout |
+| `/users` | User profile, dashboard statistics, location |
+| `/appointments` | Doctor listing, booking, cancellation |
+| `/symptoms` | Symptom questions and reports |
+| `/doctor` | Diagnosis and AI accuracy feedback |
+| `/surveillance` | Case summaries, clusters, thresholds, forecasting |
+| `/emergency` | Emergency reporting, ambulance tracking, notifications |
+| `/pharmacy` | Medication listing and medicine orders |
+| `/mental-health` | Mental health screening |
+| `/health-records` | Health record management |
+
+### AI Service API
+
+Base URL: `http://localhost:8000`
+
+| Endpoint | Description |
+|---|---|
+| `GET /health` | AI service health check |
+| `POST /ai/assess` | AI symptom assessment and severity classification |
+| `POST /ai/triage` | Basic and detailed smart triage |
+| `POST /ai/mental-health/assess` | Student mental health screening |
+| `POST /ai/predict-outbreak` | Disease outbreak forecasting |
+
+Interactive API documentation:
+
+**http://localhost:8000/docs**
+
+---
+
+## 📂 Project Structure
+
+```text
+VIT-Health/
+│
+├── frontend/
+│   └── src/
+│       ├── api/
+│       ├── components/
+│       ├── config/
+│       ├── context/
+│       ├── layouts/
+│       ├── pages/
+│       └── services/
+│
+├── backend/
+│   └── src/
+│       ├── config/
+│       ├── controllers/
+│       ├── middleware/
+│       ├── routes/
+│       ├── services/
+│       ├── utils/
+│       └── validators/
+│
+├── ai-service/
+│   ├── app/
+│   │   ├── data/
+│   │   ├── models/
+│   │   ├── routers/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── training/
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── database/
+│   └── prisma/
+│       ├── migrations/
+│       ├── schema.prisma
+│       └── seed.ts
+│
+├── smart triage-ml/
+│
+├── mental- health-ml/
+│
+├── docs/
+│   ├── architecture.md
+│   └── database.md
+│
+├── docker-compose.yml
+├── .env.example
+└── package.json
+```
+
+---
+
+## ⚙️ Getting Started
+
+Follow these steps to run V-Health locally.
 
 ### Prerequisites
 
-- **Node.js** (v18+ or v20+) & **npm**
-- **Python** (3.11+)
-- **PostgreSQL 16** (local instance or Docker)
+Install the following:
 
-### 1. Configure Environment Variables
+- Node.js 18+ or 20+
+- npm
+- Python 3.11+
+- PostgreSQL 16
+- Git
 
-Copy `.env.example` into the service folders or configure your local `.env` files:
+Docker is optional.
 
-- **`backend/.env`** (loaded by `backend/src/config/env.ts`):
-  ```env
-  PORT=5000
-  NODE_ENV=development
-  DATABASE_URL="postgresql://postgres:postgres@localhost:5432/vhealth_db?schema=public"
-  JWT_SECRET="vhealth_super_secret_jwt_key_2026"
-  JWT_EXPIRES_IN="7d"
-  AI_SERVICE_URL="http://localhost:8000"
-  CORS_ORIGIN="http://localhost:5173"
-  ```
-  Optional notification keys supported in `backend/src/config/env.ts`: `FRONTEND_BASE_URL`, `TEST_EMERGENCY_NOTIFICATION`, `TEST_NOTIFICATION_RECIPIENT_PHONE`, `TEST_NOTIFICATION_RECIPIENT_FCM`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, `TWILIO_PHONE_NUMBER`, `FCM_SERVER_KEY`.
-
-- **`frontend/.env`**:
-  ```env
-  VITE_API_BASE_URL="http://localhost:5000/api/v1"
-  VITE_SOCKET_URL="http://localhost:5000"
-  VITE_APP_TITLE="V-Health | Smart Campus Healthcare"
-  ```
-
-### 2. Install Dependencies
+### 1. Clone the Repository
 
 ```bash
-# Install root, frontend, and backend npm packages
+git clone https://github.com/techkey07/VitB-Health.git
+cd VitB-Health
+```
+
+### 2. Configure Environment Variables
+
+Create the environment files using `.env.example` as a reference.
+
+**Backend: `backend/.env`**
+
+```env
+PORT=5000
+NODE_ENV=development
+
+DATABASE_URL="postgresql://postgres:YOUR_PASSWORD@localhost:5432/vhealth_db?schema=public"
+
+JWT_SECRET="replace_with_a_long_random_secret"
+JWT_EXPIRES_IN="7d"
+
+AI_SERVICE_URL="http://localhost:8000"
+CORS_ORIGIN="http://localhost:5173"
+```
+
+**Frontend: `frontend/.env`**
+
+```env
+VITE_API_BASE_URL="http://localhost:5000/api/v1"
+VITE_SOCKET_URL="http://localhost:5000"
+VITE_APP_TITLE="V-Health | Smart Campus Healthcare"
+```
+
+Optional backend notification variables include Twilio and Firebase Cloud Messaging configuration.
+
+Never commit real passwords, API keys, or secret environment variables.
+
+### 3. Install Dependencies
+
+Install root dependencies:
+
+```bash
 npm install
-cd backend && npm install
-cd ../frontend && npm install
+```
+
+Install backend dependencies:
+
+```bash
+cd backend
+npm install
 cd ..
 ```
 
-Set up the Python virtual environment for `ai-service`:
+Install frontend dependencies:
+
+```bash
+cd frontend
+npm install
+cd ..
+```
+
+Set up the AI service:
+
+**Windows (PowerShell)**
 
 ```powershell
-# Windows (PowerShell)
 cd ai-service
 python -m venv venv
 .\venv\Scripts\Activate.ps1
@@ -202,8 +433,9 @@ pip install -r requirements.txt
 cd ..
 ```
 
+**Linux / macOS**
+
 ```bash
-# macOS / Linux
 cd ai-service
 python3 -m venv venv
 source venv/bin/activate
@@ -211,46 +443,127 @@ pip install -r requirements.txt
 cd ..
 ```
 
-### 3. Initialize the Database
+### 4. Initialize the Database
 
-Make sure PostgreSQL is running and `DATABASE_URL` in `backend/.env` points to your database, then run from the repository root:
+Make sure PostgreSQL is running and your `DATABASE_URL` is correctly configured.
+
+From the project root:
 
 ```bash
 npm run db:generate
 npm run db:migrate
 ```
 
-> **Note on seeding:** `npm run db:seed` runs `database/prisma/seed.ts`. Ensure enum values in `seed.ts` match `UserRole` in `database/prisma/schema.prisma` if you run it against the latest schema.
-
-### 4. Run All Services Locally
-
-Open three terminals from the repository root:
+Optional database seeding:
 
 ```bash
-# Terminal 1: AI Service (http://localhost:8000)
+npm run db:seed
+```
+
+Ensure the seed data's enum values match the current Prisma schema before running the seed command.
+
+---
+
+## ▶️ Running the Application
+
+Start each service in a separate terminal from the project root.
+
+**Terminal 1 — AI Service**
+
+```bash
 npm run dev:ai
+```
 
-# Terminal 2: Backend API (http://localhost:5000)
+<sub>Runs at http://localhost:8000</sub>
+
+**Terminal 2 — Backend**
+
+```bash
 npm run dev:backend
+```
 
-# Terminal 3: Frontend App (http://localhost:5173)
+<sub>Runs at http://localhost:5000</sub>
+
+**Terminal 3 — Frontend**
+
+```bash
 npm run dev:frontend
 ```
 
-> On macOS/Linux, start the AI service directly with `cd ai-service && ./venv/bin/uvicorn app.main:app --reload --port 8000`.
+<sub>Runs at http://localhost:5173</sub>
 
-### 5. Run with Docker Compose (Optional)
+### Optional: Docker Compose
 
 ```bash
 docker-compose up --build
 ```
 
-*(Note: `docker-compose.yml` assumes `backend/Dockerfile` and `frontend/Dockerfile` exist when building those containers.)*
+Refer to `docker-compose.yml` for service configuration. The current configuration assumes backend and frontend Dockerfiles are available.
 
 ---
 
-## Standalone ML Training Workspaces
+## 📚 Documentation
 
-- **`smart triage-ml/`**: Contains data merging (`merge_data.py`), evaluation (`evaluate_4_outcomes.py`), and XGBoost training scripts (`train_website_models.py`, `train_final_model.py`) used to produce the triage `.pkl` artifacts.
-- **`mental- health-ml/`**: Contains `train_model.py` and `dataset/student_mental_health.csv` used to train the student mental health XGBoost classifier.
-- **`ai-service/app/training/train_mimic_models.py`**: Training script for MIMIC-IV-style disease prediction (MLP) and acuity classification (XGBoost) models.
+Additional technical documentation is available in the repository:
+
+| Document | Description |
+|---|---|
+| [Architecture](docs/architecture.md) | System architecture and component interactions |
+| [Database](docs/database.md) | Database schema and data organization |
+| [AI Service](ai-service/) | AI models, routers, and prediction services |
+| [Backend](backend/) | REST API and business logic |
+| [Frontend](frontend/) | User interface and dashboards |
+
+---
+
+## 🧪 Machine Learning Workspaces
+
+The repository also contains independent ML experimentation and training workspaces.
+
+**Smart Triage ML**
+- Dataset preparation and merging.
+- Feature engineering.
+- XGBoost model training.
+- Model evaluation and prediction.
+
+**Student Mental Health ML**
+- Student wellbeing dataset.
+- Label encoding.
+- XGBoost model training.
+
+**AI Service Training**
+- MIMIC-IV-style dataset processing.
+- Disease prediction model training.
+- Acuity classification model training.
+
+---
+
+## 🎯 Project Vision
+
+V-Health aims to explore how artificial intelligence, real-time communication, and integrated digital healthcare workflows can improve healthcare coordination within educational institutions.
+
+The long-term vision is to develop a connected campus ecosystem where healthcare access, early risk identification, disease monitoring, and emergency response work together.
+
+---
+
+## ⚠️ Project Disclaimer
+
+VIT-Health is an academic prototype developed for educational and demonstration purposes.
+
+- It is not an officially deployed VIT healthcare platform.
+- Proposed VTOP integration does not imply official approval or integration.
+- AI-generated outputs are not medical diagnoses.
+- Clinical decisions must be made by qualified healthcare professionals.
+- Demonstration datasets and model outputs should not be treated as validated clinical evidence.
+
+---
+
+<p align="center">
+
+### 🏥 VIT-Health | Building a Smarter, Healthier Campus
+
+**AI • Healthcare • Surveillance • Emergency Response**
+
+Developed at **VIT Bhopal University**
+
+</p>

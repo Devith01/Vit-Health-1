@@ -169,11 +169,29 @@ export const DEMO_STUDENT_TIMETABLES: Record<string, StudentVtopTimetable> = {
   default: AARAV_PATEL_TIMETABLE,
 };
 
-export function getStudentTimetable(studentId?: string): StudentVtopTimetable {
-  if (studentId && DEMO_STUDENT_TIMETABLES[studentId]) {
-    return DEMO_STUDENT_TIMETABLES[studentId];
-  }
-  return AARAV_PATEL_TIMETABLE;
+export function getStudentTimetable(
+  studentId?: string,
+  studentInfo?: { fullName?: string; name?: string; registrationNo?: string; department?: string }
+): StudentVtopTimetable {
+  const baseTimetable =
+    studentId && DEMO_STUDENT_TIMETABLES[studentId]
+      ? DEMO_STUDENT_TIMETABLES[studentId]
+      : AARAV_PATEL_TIMETABLE;
+
+  const studentName = studentInfo?.fullName || studentInfo?.name || baseTimetable.studentName;
+  const registrationNo = studentInfo?.registrationNo || baseTimetable.registrationNo;
+  const branch =
+    studentInfo?.department && studentInfo.department !== 'Not specified'
+      ? studentInfo.department
+      : baseTimetable.branch;
+
+  return {
+    ...baseTimetable,
+    studentId: studentId || baseTimetable.studentId,
+    studentName,
+    registrationNo,
+    branch,
+  };
 }
 
 /**
