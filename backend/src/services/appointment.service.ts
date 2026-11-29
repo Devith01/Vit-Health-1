@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { BookAppointmentInput } from '../validators/appointment.validator.js';
-
-const prisma = new PrismaClient();
 
 export type SeverityLevelType = 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
 

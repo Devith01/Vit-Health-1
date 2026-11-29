@@ -1,9 +1,10 @@
-import { PrismaClient, UserRole } from '@prisma/client';
+import { UserRole } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { prisma } from '../lib/prisma.js';
+import { resolveOrCreateRoom } from '../utils/campusHierarchy.js';
 import { signJwtToken } from '../utils/jwt.js';
 import { LoginInput, RegisterStudentInput } from '../validators/auth.validator.js';
 
-const prisma = new PrismaClient();
 const normalizeRegistrationNo = (value: string) => value.trim().toUpperCase();
 
 const profileInclude = {
@@ -29,35 +30,19 @@ export class AuthService {
 
     const passwordHash = await bcrypt.hash(input.password, 12);
     const email = `${registrationNo.toLowerCase()}@student.vithealth.local`;
-    const blockName = input.blockName.trim();
-    const roomNum = input.roomNum.trim();
-    const floorNum = Number.parseInt(roomNum.replace(/\D/g, '').charAt(0), 10) || 1;
+    const { roomId } = await resolveOrCreateRoom(input.blockName, input.roomNum);
 
-    const user = await prisma.$transaction(async (tx) => {
-      let hostel = await tx.hostel.findFirst({ orderBy: { id: 'asc' } });
-      if (!hostel) hostel = await tx.hostel.create({ data: { name: 'Campus Hostel', code: 'CAMPUS' } });
-
-      let block = await tx.block.findFirst({ where: { hostelId: hostel.id, name: blockName } });
-      if (!block) block = await tx.block.create({ data: { hostelId: hostel.id, name: blockName } });
-
-      let floor = await tx.floor.findFirst({ where: { blockId: block.id, floorNum } });
-      if (!floor) floor = await tx.floor.create({ data: { blockId: block.id, floorNum } });
-
-      let room = await tx.room.findFirst({ where: { floorId: floor.id, roomNum } });
-      if (!room) room = await tx.room.create({ data: { floorId: floor.id, roomNum } });
-
-      return tx.user.create({
-        data: {
-          email,
-          fullName: input.fullName.trim(),
-          passwordHash,
-          roleName: UserRole.STUDENT,
-          studentProfile: {
-            create: { registrationNo, department: 'Not specified', yearOfStudy: 1, roomId: room.id },
-          },
+    const user = await prisma.user.create({
+      data: {
+        email,
+        fullName: input.fullName.trim(),
+        passwordHash,
+        roleName: UserRole.STUDENT,
+        studentProfile: {
+          create: { registrationNo, department: 'Not specified', yearOfStudy: 1, roomId },
         },
-        include: profileInclude,
-      });
+      },
+      include: profileInclude,
     });
 
     return toAuthResponse(user);

@@ -1,7 +1,6 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
+import { resolveOrCreateRoom } from '../utils/campusHierarchy.js';
 import { MOCK_USERS, MOCK_OUTBREAK_ALERTS } from '../utils/mockSeedData.js';
-
-const prisma = new PrismaClient();
 
 export class UserService {
   static async getProfile(userId: string) {
@@ -126,50 +125,20 @@ export class UserService {
   }
 
   static async updateUserLocation(userId: string, blockName: string, roomNum: string) {
+    let floorNum = Number.parseInt((roomNum || '301').replace(/\D/g, '').charAt(0), 10) || 3;
     try {
       const student = await prisma.studentProfile.findFirst({
         where: { userId },
-        include: { room: true },
+        select: { id: true },
       });
 
       if (student) {
-        let block = await prisma.block.findFirst({ where: { name: blockName } });
-        if (!block) {
-          let hostel = await prisma.hostel.findFirst();
-          if (!hostel) {
-            hostel = await prisma.hostel.create({
-              data: { name: 'Main Campus Hostel', code: 'MCH' },
-            });
-          }
-          block = await prisma.block.create({
-            data: { name: blockName, hostelId: hostel.id },
-          });
-        }
-
-        const floorNum = parseInt((roomNum || '301').replace(/\D/g, '')[0]) || 3;
-        let floor = await prisma.floor.findFirst({
-          where: { blockId: block.id, floorNum },
-        });
-
-        if (!floor) {
-          floor = await prisma.floor.create({
-            data: { blockId: block.id, floorNum },
-          });
-        }
-
-        let room = await prisma.room.findFirst({
-          where: { floorId: floor.id, roomNum },
-        });
-
-        if (!room) {
-          room = await prisma.room.create({
-            data: { floorId: floor.id, roomNum },
-          });
-        }
+        const resolved = await resolveOrCreateRoom(blockName, roomNum);
+        floorNum = resolved.floorNum;
 
         await prisma.studentProfile.update({
           where: { id: student.id },
-          data: { roomId: room.id },
+          data: { roomId: resolved.roomId },
         });
       }
     } catch (err: any) {
@@ -180,7 +149,7 @@ export class UserService {
       success: true,
       blockName,
       roomNum,
-      floorNum: parseInt((roomNum || '301').replace(/\D/g, '')[0]) || 3,
+      floorNum,
     };
   }
 }

@@ -20,6 +20,7 @@ __pycache__/
 .env
 .env.*
 !.env.example
+.neon
 
 # Logs
 *.log
@@ -48,3 +49,4 @@ desktop.ini
 
 # Executables & Tunnel/Installer Binaries
 *.exe
+.neon

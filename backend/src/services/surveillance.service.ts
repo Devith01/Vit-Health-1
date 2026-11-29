@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { MOCK_OUTBREAK_ALERTS } from '../utils/mockSeedData.js';
-
-const prisma = new PrismaClient();
 
 export class SurveillanceService {
   static async getSurveillanceSummary() {

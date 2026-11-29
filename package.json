@@ -8,6 +8,7 @@
     "backend"
   ],
   "scripts": {
+    "build": "npm --workspace=backend run build && npm --workspace=frontend run build",
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npm run dev",
     "dev:ai": "cd ai-service && .\\venv\\Scripts\\uvicorn app.main:app --reload --port 8000",
@@ -17,5 +18,9 @@
   },
   "devDependencies": {
     "prisma": "^5.22.0"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11"
   }
 }

@@ -1,9 +1,7 @@
 import axios from 'axios';
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { env } from '../config/env.js';
 import { SubmitMentalHealthInput } from '../validators/mentalHealth.validator.js';
-
-const prisma = new PrismaClient();
 
 type MentalHealthModelResult = {
   prediction: 'High' | 'Low' | 'Medium';

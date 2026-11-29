@@ -1,8 +1,6 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { SubmitSymptomReportInput } from '../validators/symptom.validator.js';
 import { AIBridgeService } from './aiBridge.service.js';
-
-const prisma = new PrismaClient();
 
 export class SymptomService {
   static async getQuestions() {

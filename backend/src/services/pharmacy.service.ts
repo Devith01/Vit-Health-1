@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { PlaceMedicineOrderInput } from '../validators/pharmacy.validator.js';
-
-const prisma = new PrismaClient();
 
 // Helper to generate dynamic 4-digit OTP code for medicine delivery
 const generateDynamicOtp = (): string => Math.floor(1000 + Math.random() * 9000).toString();

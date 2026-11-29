@@ -1,8 +1,6 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import axios from 'axios';
 import { env } from '../config/env.js';
-
-const prisma = new PrismaClient();
 
 export class ThresholdService {
   static async getThresholds() {

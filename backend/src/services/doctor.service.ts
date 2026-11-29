@@ -1,7 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { SubmitDiagnosisInput } from '../validators/doctor.validator.js';
-
-const prisma = new PrismaClient();
 
 export class DoctorService {
   static async submitDiagnosis(input: SubmitDiagnosisInput, userId: string) {

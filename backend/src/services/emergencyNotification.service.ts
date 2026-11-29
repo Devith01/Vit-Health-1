@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { env } from '../config/env.js';
 import { io } from '../server.js';
 import { MOCK_USERS, MOCK_AMBULANCES } from '../utils/mockSeedData.js';
@@ -10,8 +10,6 @@ import {
   buildAmbulanceNotification,
   EmergencyNotificationParams,
 } from './notificationTemplates.js';
-
-const prisma = new PrismaClient();
 
 export interface NotificationLogItem {
   id: string;

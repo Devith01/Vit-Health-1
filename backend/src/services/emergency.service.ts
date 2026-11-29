@@ -1,10 +1,8 @@
-import { PrismaClient } from '@prisma/client';
+import { prisma } from '../lib/prisma.js';
 import { CreateEmergencyInput } from '../validators/emergency.validator.js';
 import { io } from '../server.js';
 import { MOCK_AMBULANCES } from '../utils/mockSeedData.js';
 import { EmergencyNotificationService } from './emergencyNotification.service.js';
-
-const prisma = new PrismaClient();
 
 export class EmergencyService {
   static async createEmergency(input: CreateEmergencyInput, reporterUserId: string) {

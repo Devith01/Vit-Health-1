@@ -1,12 +1,19 @@
 import dotenv from 'dotenv';
 import path from 'path';
 
+// Load Neon-managed root env files first (.env.local from `neon deploy`, then root .env),
+// then fall back to backend/.env for service-specific variables.
+dotenv.config({ path: path.resolve(__dirname, '../../../.env.local') });
+dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
 
 export const env = {
   PORT: process.env.PORT || '5000',
   NODE_ENV: process.env.NODE_ENV || 'development',
   DATABASE_URL: process.env.DATABASE_URL || '',
+  DATABASE_URL_UNPOOLED: process.env.DATABASE_URL_UNPOOLED || '',
+  NEON_BRANCH: process.env.NEON_BRANCH || '',
+  NEON_BRANCH_ID: process.env.NEON_BRANCH_ID || '',
   JWT_SECRET: process.env.JWT_SECRET || 'vhealth_default_secret_key',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
   AI_SERVICE_URL: process.env.AI_SERVICE_URL || 'http://localhost:8000',
