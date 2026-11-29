@@ -137,7 +137,7 @@ export class AIBridgeService {
           `${env.AI_SERVICE_URL}/ai/triage`,
           triageRequest,
           {
-            timeout: 5000,
+            timeout: 60000,
           }
         );
 

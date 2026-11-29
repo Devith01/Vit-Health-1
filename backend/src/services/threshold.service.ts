@@ -62,7 +62,7 @@ export class ThresholdService {
     };
 
     try {
-      const res = await axios.post(`${env.AI_SERVICE_URL}/ai/predict-outbreak`, defaultPayload, { timeout: 3000 });
+      const res = await axios.post(`${env.AI_SERVICE_URL}/ai/predict-outbreak`, defaultPayload, { timeout: 60000 });
       return res.data;
     } catch (err) {
       console.warn('[ThresholdService] AI service offline, returning in-memory outbreak prediction');

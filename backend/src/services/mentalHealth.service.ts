@@ -15,7 +15,7 @@ export class MentalHealthService {
     const response = await axios.post<MentalHealthModelResult>(
       `${env.AI_SERVICE_URL}/ai/mental-health/assess`,
       input.answers,
-      { timeout: 5000 }
+      { timeout: 60000 }
     );
     const assessment = response.data;
 

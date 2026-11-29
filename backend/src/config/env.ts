@@ -16,7 +16,7 @@ export const env = {
   NEON_BRANCH_ID: process.env.NEON_BRANCH_ID || '',
   JWT_SECRET: process.env.JWT_SECRET || 'vhealth_default_secret_key',
   JWT_EXPIRES_IN: process.env.JWT_EXPIRES_IN || '7d',
-  AI_SERVICE_URL: process.env.AI_SERVICE_URL || 'http://localhost:8000',
+  AI_SERVICE_URL: (process.env.AI_SERVICE_URL || 'http://localhost:8000').replace(/\/+$/, ''),
   CORS_ORIGIN: process.env.CORS_ORIGIN || '*',
   FRONTEND_BASE_URL: process.env.FRONTEND_BASE_URL || 'https://our-interim-tax-pickup.trycloudflare.com',
   TEST_EMERGENCY_NOTIFICATION: process.env.TEST_EMERGENCY_NOTIFICATION || 'true',
